@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>JAC Class 12 Study Tracker</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c30;--panel2:#1c2942;--text:#edf2ff;--muted:#a9b5ce;--accent:#7c9cff;--good:#36c98f;--line:#2b3853}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1020,#101b30);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 18px 20px;max-width:1050px;margin:auto}h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}p{color:var(--muted);line-height:1.5}.wrap{max-width:1050px;margin:auto;padding:0 16px 45px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#26334d;border-radius:20px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#668aff,#36c98f)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 13px;font-weight:600;cursor:pointer}.btn.primary{background:#476ce0;border-color:#476ce0}.btn:disabled{opacity:.5}
+h2{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.schedule{display:grid;gap:8px}.slot{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--panel2);border-radius:10px}.slot b{font-variant-numeric:tabular-nums}.slot small{color:var(--muted)}
+.daybar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0}.daybar input{background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px}
+.task{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--good);margin-top:2px}.task label{flex:1;line-height:1.35}.task.done label{text-decoration:line-through;color:#7f8ba4}.subject{font-size:11px;color:#9eb4ff;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px}
+.note{font-size:12px;color:var(--muted)}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-size:12px;color:var(--muted)}
+#report{white-space:pre-wrap;color:var(--muted);font-size:13px}.timer{font-size:34px;font-weight:750;font-variant-numeric:tabular-nums;margin:4px 0}.timerbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:11px}.stat strong{font-size:20px}}
+</style></head>
+<body>
+<header><span class="pill">JAC BOARD · CLASS XII · DEC 2026</span><h1>Study Sprint Dashboard</h1>
+<p>Daily plan: 3 chapter/topic targets · 45–50 min focus + 5–10 min break · syllabus finish target: 31 December 2026.</p>
+<div class="stats"><div class="stat"><strong id="doneCount">0</strong><span>Completed targets</span></div><div class="stat"><strong id="totalCount">0</strong><span>Total targets</span></div><div class="stat"><strong id="percent">0%</strong><span>Overall progress</span></div></div><div class="progress"><i id="bar"></i></div></header>
+<div class="wrap">
+<div class="toolbar"><button class="btn primary" id="notifyBtn">Enable browser reminders</button><button class="btn" id="exportBtn">Download progress report</button><button class="btn" id="resetBtn">Reset checkmarks</button></div>
+<div class="grid">
+<section class="panel"><h2>Daily timetable</h2><div class="schedule">
+<div class="slot"><span><b>08:00–08:50</b><br><small>Study block 1 · Chapter target A</small></span><span>50 min</span></div>
+<div class="slot"><span><b>08:50–09:00</b><br><small>Break</small></span><span>10 min</span></div>
+<div class="slot"><span><b>09:00–09:50</b><br><small>Study block 2 · Chapter target B</small></span><span>50 min</span></div>
+<div class="slot"><span><b>09:50–10:00</b><br><small>Break</small></span><span>10 min</span></div>
+<div class="slot"><span><b>10:00–10:50</b><br><small>Study block 3 · Chapter target C</small></span><span>50 min</span></div>
+<div class="slot"><span><b>10:50–11:10</b><br><small>Long break / walk</small></span><span>20 min</span></div>
+<div class="slot"><span><b>11:10–12:00</b><br><small>Revision + written answers</small></span><span>50 min</span></div>
+<div class="slot"><span><b>12:00–13:00</b><br><small>Lunch + rest</small></span><span>60 min</span></div>
+<div class="slot"><span><b>13:00–13:50</b><br><small>Practice / maps / grammar</small></span><span>50 min</span></div>
+<div class="slot"><span><b>13:50–14:00</b><br><small>Break</small></span><span>10 min</span></div>
+<div class="slot"><span><b>14:00–14:50</b><br><small>Recall / PYQ practice</small></span><span>50 min</span></div>
+<div class="slot"><span><b>14:50–15:00</b><br><small>Break</small></span><span>10 min</span></div>
+<div class="slot"><span><b>15:30–16:20</b><br><small>Study block 7 · Sanskrit / weakest subject</small></span><span>50 min</span></div>
+<div class="slot"><span><b>16:20–16:30</b><br><small>Break</small></span><span>10 min</span></div>
+<div class="slot"><span><b>19:00–19:50</b><br><small>Study block 8 · Daily recall + quick test</small></span><span>50 min</span></div>
+<div class="slot"><span><b>19:50–21:00</b><br><small>Dinner + relax / prepare tomorrow’s books</small></span><span>—</span></div>
+</div><p class="note">8 focused sessions × 50 minutes = 6 hours 40 minutes study daily. Breakfast: 7:30–7:55 AM; lunch: 12:00–1:00 PM; dinner: around 8:00 PM. If tired, shorten a session to 45 minutes and take a 10-minute break.</p></section>
+<section class="panel"><h2>Focus timer</h2><p>Choose a 45–50 minute session, then take a 5–10 minute break.</p><div class="timer" id="clock">50:00</div><div class="timerbox"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pause</button><button class="btn" id="resetTimer">Reset</button><select id="duration" class="btn"><option value="50">50 min</option><option value="45">45 min</option><option value="10">10 min break</option><option value="5">5 min break</option></select></div><p class="note" id="timerStatus">Ready when you are. Keep your phone away during focus time.</p><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h2>How reminders work</h2><p class="note">Allow notifications after opening this file in a supported browser. Browser reminders work while this page is open; Android may pause them in the background. The daily 8 AM ChatGPT reminder is also enabled separately.</p></section>
+</div>
+<section class="panel" style="margin-top:14px"><div class="daybar"><h2 style="margin:0">Daily chapter checklist</h2><div><label class="note" for="daySelect">Plan date </label><input id="daySelect" type="date" min="2026-12-04" max="2026-12-31" value="2026-12-04"></div></div><p class="note">Tick each target only after finishing the chapter and writing a short self-test. Three primary targets are scheduled per day; other listed chapters can be used for revision / catch-up. Sanskrit list contains the Shashwati lessons and grammar areas; compare the exact selected portion with your teacher’s JAC 2026–27 syllabus.</p><div id="tasks"></div></section>
+<section class="panel" style="margin-top:14px"><h2>Full syllabus checklist — all chapter names</h2><p class="note">Yahan har subject ke saare chapter names ek saath dikhte hain. Complete hone par tick karo.</p><div id="fullSyllabus"></div></section><section class="panel" style="margin-top:14px"><h2>Complete syllabus checklist</h2><p class="note">Yahan sabhi subjects ke chapters ek saath dikhte hain. Har chapter complete hone par tick karo; daily plan ke checkboxes ke saath progress sync rahegi.</p><div id="allChapters"></div></section>
+<section class="panel" style="margin-top:14px"><h2>Progress report</h2><div id="report">No progress yet.</div></section>
+<p class="note" style="margin-top:14px">Syllabus caution: chapter coverage can vary by the JCERT/JAC session-wise split and school-prescribed Sanskrit Elective text. Match this tracker with your school’s 2026–27 syllabus before treating it as final. All checkmarks are saved locally in this browser on this device.</p>
+</div>
+<script>
+const start=new Date('2026-12-04T12:00:00'), end=new Date('2026-12-31T12:00:00');
+const subjects=[
+['History',[
+'Bricks, Beads and Bones: The Harappan Civilisation','Kings, Farmers and Towns: Early States and Economies','Kinship, Caste and Class: Early Societies','Thinkers, Beliefs and Buildings: Cultural Developments','Through the Eyes of Travellers: Perceptions of Society','Bhakti–Sufi Traditions: Changes in Religious Beliefs and Devotional Texts','An Imperial Capital: Vijayanagara','Peasants, Zamindars and the State: Agrarian Society and the Mughal Empire','Colonialism and the Countryside: Exploring Official Archives','Rebels and the Raj: The Revolt of 1857 and its Representations','Mahatma Gandhi and the Nationalist Movement: Civil Disobedience and Beyond','Framing the Constitution: The Beginning of a New Era']],
+['Political Science',[
+'The End of Bipolarity','Contemporary Centres of Power','Contemporary South Asia','International Organisations','Security in the Contemporary World','Environment and Natural Resources','Globalisation','Challenges of Nation-Building','Era of One-Party Dominance','Politics of Planned Development','India’s External Relations','Challenges to and Restoration of the Congress System','The Crisis of Democratic Order','Regional Aspirations','Recent Developments in Indian Politics']],
+['Sociology',[
+'Introducing Indian Society (Non-evaluative)','The Demographic Structure of the Indian Society','Social Institutions: Continuity and Change','Patterns of Social Inequality and Exclusion','The Challenges of Cultural Diversity','Structural Change','Cultural Change','Change and Development in Rural Society','Change and Development in Industrial Society','Social Movements']],
+['English Core',[
+'Flamingo Prose: The Last Lesson','Flamingo Prose: Lost Spring','Flamingo Prose: Deep Water','Flamingo Prose: The Rattrap','Flamingo Prose: Indigo','Flamingo Prose: Poets and Pancakes','Flamingo Prose: The Interview','Flamingo Prose: Going Places','Flamingo Poetry: My Mother at Sixty-Six','Flamingo Poetry: Keeping Quiet','Flamingo Poetry: A Thing of Beauty','Flamingo Poetry: A Roadside Stand','Flamingo Poetry: Aunt Jennifer’s Tigers','Vistas: The Third Level','Vistas: The Tiger King','Vistas: Journey to the End of the Earth','Vistas: The Enemy','Vistas: On the Face of It','Vistas: The Cutting of My Long Hair','Vistas: We Too Are Human Beings','Reading: Unseen passages','Writing: Notice, invitations and replies, letters, article and report']],
+['Sanskrit Elective',[
+'विद्ययाऽमृतमश्नुते','रघुकौत्ससंवादः','बालकौतुकम्','कर्मगौरवम्','शुकनासोपदेशः','सूक्तिसुधा','विक्रमस्यौदार्यम्','भू-विभागाः','कार्यं वा साधयेयम्, देहं वा पातयेयम्','दीनबन्धुः श्रीनायारः','उद्भिज्ज-परिषद्','किन्तोः कुटिलता','योगस्य वैशिष्ट्यम्','कथं शब्दानुशासनं कर्तव्यम्','व्याकरण: सन्धि','व्याकरण: समास','व्याकरण: प्रत्यय (कृदन्त)','व्याकरण: अपठित गद्यांश / अवबोधन','व्याकरण: कारक एवं उपपद-विभक्ति']]
+]
+const all=[];subjects.forEach(([s,chs],si)=>chs.forEach((c,i)=>all.push({s,c,id:'chapter_'+si+'_'+i})));
+const slots={}; for(let i=0;i<28;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=d.toISOString().slice(0,10);slots[key]=[];}
+const balanced=[];let maxLen=Math.max(...subjects.map(x=>x[1].length));
+for(let round=0;round<maxLen;round++){subjects.forEach(([s,chs],si)=>{if(chs[round])balanced.push({s,c:chs[round],id:'chapter_'+si+'_'+round});});}
+let cursor=0;
+Object.keys(slots).forEach((date,di)=>{for(let n=0;n<3;n++){let item=balanced[cursor++];if(item)slots[date].push(item);else slots[date].push({s:'Revision',c:['History / Political Science PYQs','Sociology + English writing practice','Sanskrit grammar + full-syllabus recall','Map work + source-based questions'][((cursor-1)%4)],id:date+'_'+n});}});
+const extras=all; const KEY='jac12tracker_dec2026_v1';let saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+const $=id=>document.getElementById(id);function persist(){localStorage.setItem(KEY,JSON.stringify(saved));render();}
+function totals(){let total=all.length,done=all.filter(x=>saved[x.id]).length;return {total,done,pct:Math.round(done/total*100)}}
+function render(){let {total,done,pct}=totals();$('doneCount').textContent=done;$('totalCount').textContent=total;$('percent').textContent=pct+'%';$('bar').style.width=pct+'%';
+let date=$('daySelect').value;let items=slots[date]||[];$('tasks').innerHTML=items.map(t=>`<div class="task ${saved[t.id]?'done':''}"><input type="checkbox" id="daily_${t.id}" ${saved[t.id]?'checked':''}><label for="daily_${t.id}"><span class="subject">${t.s}</span>${t.c}</label></div>`).join('');
+items.forEach(t=>$('daily_'+t.id).addEventListener('change',e=>{saved[t.id]=e.target.checked;persist();}));
+$('allChapters').innerHTML=subjects.map(([sub,chs],si)=>`<div style="margin:12px 0"><h3 style="font-size:16px;margin:0 0 5px">${sub}</h3>${chs.map((ch,i)=>{let id='chapter_'+si+'_'+i;return `<div class="task ${saved[id]?'done':''}"><input type="checkbox" id="all_${id}" ${saved[id]?'checked':''}><label for="all_${id}">${ch}</label></div>`}).join('')}</div>`).join('');
+subjects.forEach(([sub,chs],si)=>chs.forEach((ch,i)=>{let id='chapter_'+si+'_'+i;$('all_'+id).addEventListener('change',e=>{saved[id]=e.target.checked;persist();});}));
+let per=subjects.map(([s,chs])=>{let completed=all.filter(x=>x.s===s&&Object.entries(saved).some(([k,v])=>v&&k.endsWith('_'+(x.i%3)))).length;return s+': '+completed+'/'+chs.length+' chapter/topic entries listed';}).join('\\n');
+$('report').textContent=`Overall scheduled targets: ${done}/${total} (${pct}%)\\nCurrent day: ${date}\\nChecked targets saved on this device.\\n\\nSubject coverage list:\\n${subjects.map(([s,chs])=>s+': '+chs.length+' listed chapters/topics').join('\\n')}\\n\\nTip: download a dated report regularly as a backup.`;}
+$('daySelect').addEventListener('change',render);
+$('resetBtn').onclick=()=>{if(confirm('Reset all completed checkmarks on this device?')){saved={};persist();}};
+$('exportBtn').onclick=()=>{let report={generatedAt:new Date().toISOString(),completion:totals(),checked:saved,plan:slots};let blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='JAC12-study-progress-report.json';a.click();URL.revokeObjectURL(a.href);};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('This browser does not support notifications.');return;}let p=await Notification.requestPermission();if(p==='granted'){new Notification('Study reminders enabled',{body:'Keep this page open for browser reminders. Focus: 50 min, break: 10 min.'});scheduleReminders();}else alert('Notifications were not allowed. You can enable them in browser site settings.');};
+let reminderTimer=null;function scheduleReminders(){if(reminderTimer)clearInterval(reminderTimer);reminderTimer=setInterval(()=>{let now=new Date(),hm=now.getHours()*60+now.getMinutes();let alerts={480:'Study block 1 starts now',540:'Study block 2 starts now',600:'Study block 3 starts now',670:'Revision block starts now',780:'Practice session starts now',930:'Study block 7 starts now',1140:'Study block 8 starts now'};if(alerts[hm]&&now.getSeconds()<15)new Notification('JAC Class 12 · Study time',{body:alerts[hm]});},15000);}
+let remaining=3000,interval=null;function showClock(){let m=Math.floor(remaining/60),s=remaining%60;$('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+$('duration').onchange=()=>{clearInterval(interval);interval=null;remaining=Number($('duration').value)*60;showClock();$('timerStatus').textContent='Timer ready.'};
+$('startTimer').onclick=()=>{if(interval)return;interval=setInterval(()=>{remaining--;showClock();if(remaining<=0){clearInterval(interval);interval=null;$('timerStatus').textContent='Session complete — take a short break.';if('Notification'in window&&Notification.permission==='granted')new Notification('Study timer',{body:'Session complete. Take a 5–10 minute break.'});}},1000);};
+$('pauseTimer').onclick=()=>{clearInterval(interval);interval=null;$('timerStatus').textContent='Paused.'};
+$('resetTimer').onclick=()=>{clearInterval(interval);interval=null;remaining=Number($('duration').value)*60;showClock();$('timerStatus').textContent='Reset.'};
+render();showClock();
+</script></body></html>
